@@ -113,7 +113,7 @@ export function SiteFooter({ locale, content: c }: SiteFooterProps) {
             aria-hidden="true"
             className="pointer-events-none absolute z-0 right-50 flex select-none justify-center overflow-hidden leading-[0.78]"
           >
-            <span className="translate-y-[16%] text-[34vw] font-black text-ivory/[0.055] lg:text-[27vw]">
+            <span className="translate-y-[16%] text-[34vw] font-black text-ivory/5.5 lg:text-[27vw]">
               {footer.watermark}
             </span>
           </div>

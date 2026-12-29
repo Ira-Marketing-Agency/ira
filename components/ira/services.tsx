@@ -19,22 +19,31 @@ export function Services({ services }: ServicesProps) {
 
   const handleClick = (index: number) => {
     const touchOnly =
-      typeof window !== "undefined" && window.matchMedia("(hover: none)").matches;
+      typeof window !== "undefined" &&
+      window.matchMedia("(hover: none)").matches;
     setActive((current) => (touchOnly && current === index ? null : index));
   };
 
-  const handlePointerEnter = (event: PointerEvent<HTMLButtonElement>, index: number) => {
+  const handlePointerEnter = (
+    event: PointerEvent<HTMLButtonElement>,
+    index: number,
+  ) => {
     if (event.pointerType === "mouse") setActive(index);
   };
 
-  const ActivePlate = active !== null ? servicePlates[services.items[active].id] : null;
+  const ActivePlate =
+    active !== null ? servicePlates[services.items[active].id] : null;
   // Match the digit system of the service indices (Persian ۰۱–۰۴ on /, Latin 01–04 on /en).
   const total = /[۰-۹]/.test(services.items[0]?.index ?? "")
     ? toPersianDigits(String(services.items.length))
     : String(services.items.length);
 
   return (
-    <section id="services" aria-labelledby="services-title" className="relative bg-ivory py-24 sm:py-28 lg:py-36">
+    <section
+      id="services"
+      aria-labelledby="services-title"
+      className="relative bg-ivory py-24 sm:py-28 lg:py-36"
+    >
       <div className="wrap">
         <Reveal>
           <Eyebrow index={services.index} label={services.label} />
@@ -47,7 +56,9 @@ export function Services({ services }: ServicesProps) {
             </h2>
           </Reveal>
           <Reveal className="col-span-12 lg:col-span-6" delay={0.08}>
-            <p className="type-lead max-w-lg text-forest/70 lg:justify-self-end lg:ps-4">{services.intro}</p>
+            <p className="type-lead max-w-lg text-forest/70 lg:justify-self-end lg:ps-4">
+              {services.intro}
+            </p>
           </Reveal>
         </div>
 
@@ -67,11 +78,15 @@ export function Services({ services }: ServicesProps) {
                       aria-expanded={isActive}
                       aria-controls={panelId}
                       onClick={() => handleClick(index)}
-                      onPointerEnter={(event) => handlePointerEnter(event, index)}
+                      onPointerEnter={(event) =>
+                        handlePointerEnter(event, index)
+                      }
                       onFocus={() => setActive(index)}
                       className={cn(
-                        "group relative block w-full text-start outline-offset-[-2px] transition-colors duration-500 ease-out-expo",
-                        isActive ? "bg-forest text-ivory" : "text-forest hover:bg-forest/[0.035]",
+                        "group relative block w-full text-start outline-offset-2 transition-colors duration-500 ease-out-expo",
+                        isActive
+                          ? "bg-forest text-ivory"
+                          : "text-forest hover:bg-forest/[0.035]",
                       )}
                     >
                       <span
@@ -114,7 +129,11 @@ export function Services({ services }: ServicesProps) {
                               : "border-forest/20 text-forest group-hover:border-forest/45",
                           )}
                         >
-                          {isActive ? <Minus className="size-4" /> : <Plus className="size-4" />}
+                          {isActive ? (
+                            <Minus className="size-4" />
+                          ) : (
+                            <Plus className="size-4" />
+                          )}
                         </span>
                       </span>
                     </button>
@@ -124,32 +143,48 @@ export function Services({ services }: ServicesProps) {
                         <motion.div
                           key="panel"
                           id={panelId}
-                          initial={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
-                          animate={reduce ? { opacity: 1 } : { height: "auto", opacity: 1 }}
-                          exit={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
+                          initial={
+                            reduce ? { opacity: 0 } : { height: 0, opacity: 0 }
+                          }
+                          animate={
+                            reduce
+                              ? { opacity: 1 }
+                              : { height: "auto", opacity: 1 }
+                          }
+                          exit={
+                            reduce ? { opacity: 0 } : { height: 0, opacity: 0 }
+                          }
                           transition={{ duration: 0.55, ease: EASE_OUT }}
                           className="overflow-hidden bg-forest text-ivory"
                         >
                           <div className="px-4 pb-8 pt-1 sm:px-7">
                             <div className="grid grid-cols-12 gap-x-6 gap-y-6">
                               <div className="col-span-12">
-                                <p className="type-body max-w-xl text-ivory/75">{service.description}</p>
+                                <p className="type-body max-w-xl text-ivory/75">
+                                  {service.description}
+                                </p>
                               </div>
                               <div className="col-span-12 sm:col-span-7 lg:col-span-8">
-                                <ul className="flex flex-wrap gap-2" aria-label={services.label}>
+                                <ul
+                                  className="flex flex-wrap gap-2"
+                                  aria-label={services.label}
+                                >
                                   {service.deliverables.map((item) => (
                                     <li
                                       key={item}
                                       className="inline-flex items-center gap-2 rounded-full border border-ivory/15 px-3.5 py-1.5 text-[0.78rem] leading-relaxed text-ivory/85"
                                     >
-                                      <Check className="size-3.5 shrink-0 text-brass-light" aria-hidden="true" />
+                                      <Check
+                                        className="size-3.5 shrink-0 text-brass-light"
+                                        aria-hidden="true"
+                                      />
                                       {item}
                                     </li>
                                   ))}
                                 </ul>
                               </div>
                               <div className="col-span-12 sm:col-span-5 sm:justify-self-end lg:col-span-4">
-                                <div className="aspect-[4/5] w-full max-w-[15rem] overflow-hidden rounded-[1.1rem] border border-ivory/10 sm:ms-auto lg:hidden">
+                                <div className="aspect-4/5 w-full max-w-60 overflow-hidden rounded-[1.1rem] border border-ivory/10 sm:ms-auto lg:hidden">
                                   <Plate />
                                 </div>
                               </div>
@@ -164,7 +199,10 @@ export function Services({ services }: ServicesProps) {
             </ul>
 
             <p className="mt-6 flex items-center gap-2.5 text-sm text-stone">
-              <span aria-hidden="true" className="inline-block size-1.5 rounded-full bg-brass" />
+              <span
+                aria-hidden="true"
+                className="inline-block size-1.5 rounded-full bg-brass"
+              />
               {services.hint}
             </p>
           </div>
@@ -172,15 +210,20 @@ export function Services({ services }: ServicesProps) {
           {/* Sticky plate */}
           <div className="hidden lg:col-span-5 lg:block">
             <div className="sticky top-28">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-[3px] bg-forest shadow-[0_36px_70px_-36px_rgba(23,42,35,0.5)]">
+              <div className="relative aspect-4/5 overflow-hidden rounded-t-[999px] rounded-b-[3px] bg-forest shadow-[0_36px_70px_-36px_rgba(23,42,35,0.5)]">
                 <AnimatePresence>
                   {ActivePlate ? (
                     <motion.div
                       key={active}
-                      initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 1.035 }}
+                      initial={
+                        reduce ? { opacity: 0 } : { opacity: 0, scale: 1.035 }
+                      }
                       animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0 }}
-                      transition={{ duration: reduce ? 0.15 : 0.75, ease: EASE_OUT }}
+                      transition={{
+                        duration: reduce ? 0.15 : 0.75,
+                        ease: EASE_OUT,
+                      }}
                       className="absolute inset-0"
                     >
                       <ActivePlate />
@@ -194,9 +237,13 @@ export function Services({ services }: ServicesProps) {
               </div>
               <div aria-hidden="true" className="h-2.5 w-full bg-forest" />
               <div className="mt-3 flex items-center justify-between gap-4 text-xs text-stone">
-                <span className="min-h-[1.2em]">{active !== null ? services.items[active].title : ""}</span>
+                <span className="min-h-[1.2em]">
+                  {active !== null ? services.items[active].title : ""}
+                </span>
                 <span className="font-en font-bold tracking-[0.2em] text-brass-ink">
-                  {active !== null ? `${services.items[active].index} / ${total}` : ""}
+                  {active !== null
+                    ? `${services.items[active].index} / ${total}`
+                    : ""}
                 </span>
               </div>
             </div>

@@ -41,11 +41,11 @@ export function Hero({ locale, hero }: HeroProps) {
       {/* drafting rails */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 start-[8.333%] hidden w-px bg-forest/[0.055] lg:block"
+        className="pointer-events-none absolute inset-y-0 inset-s-[8.333%] hidden w-px bg-forest/5.5 lg:block"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 end-[8.333%] hidden w-px bg-forest/[0.055] lg:block"
+        className="pointer-events-none absolute inset-y-0 inset-e-[8.333%] hidden w-px bg-forest/5.5 lg:block"
       />
 
       {/* cropped brand watermark */}
@@ -56,8 +56,8 @@ export function Hero({ locale, hero }: HeroProps) {
         <span
           className={
             isFa
-              ? "translate-y-[26%] text-[34vw] font-black text-forest/[0.04]"
-              : "translate-y-[24%] text-[31vw] font-extrabold tracking-[-0.05em] text-forest/[0.04]"
+              ? "translate-y-[26%] text-[34vw] font-black text-forest/4"
+              : "translate-y-[24%] text-[31vw] font-extrabold tracking-tighter text-forest/4"
           }
         >
           {hero.watermark}
@@ -90,7 +90,7 @@ export function Hero({ locale, hero }: HeroProps) {
               {hero.title.map((segments, i) => (
                 <span
                   key={i}
-                  className="-mb-[0.14em] block overflow-hidden pb-[0.14em]"
+                  className="-mb[-0.14em] block overflow-hidden pb-[0.14em]"
                 >
                   <motion.span
                     className="block will-change-transform"
@@ -111,7 +111,7 @@ export function Hero({ locale, hero }: HeroProps) {
             </h1>
 
             <motion.p
-              className="type-lead mt-7 max-w-[34rem] text-forest/70 lg:mt-9"
+              className="type-lead mt-7 max-w-136 text-forest/70 lg:mt-9"
               variants={rise}
             >
               {hero.paragraph}
@@ -154,7 +154,7 @@ export function Hero({ locale, hero }: HeroProps) {
               <div className="relative h-[clamp(380px,56vw,520px)] overflow-hidden rounded-t-[999px] rounded-b-[3px] bg-forest shadow-[0_36px_70px_-34px_rgba(23,42,35,0.55)] lg:h-[clamp(460px,60vh,630px)]">
                 <HeroArtwork
                   label={hero.artworkAlt}
-                  className="transition-transform duration-[1400ms] ease-out-expo hover:scale-[1.025]"
+                  className="transition-transform duration-1400ms ease-out-expo hover:scale-[1.025]"
                 />
                 <div
                   aria-hidden="true"
@@ -172,7 +172,7 @@ export function Hero({ locale, hero }: HeroProps) {
               <Seal
                 text={hero.sealText}
                 id="hero-seal"
-                className="absolute -bottom-7 -inset-s-3 z-20 w-20 drop-shadow-[0_12px_22px_rgba(16,28,23,0.28)] sm:-start-5 sm:w-24 lg:-start-10 lg:-bottom-8 lg:w-32"
+                className="absolute -bottom-7 -inset-s-3 z-20 w-20 drop-shadow-[0_12px_22px_rgba(16,28,23,0.28)] sm:-inset-s-5 sm:w-24 lg:-inset-s-10 lg:-bottom-8 lg:w-32"
               />
             </div>
 

@@ -18,7 +18,10 @@ interface PortfolioProps {
  * Proportions follow each poster's native ratio so the artwork is never cropped awkwardly.
  */
 const layouts: Record<Project["id"], { wrapper: string; frame: string }> = {
-  arka: { wrapper: "lg:col-span-7", frame: "aspect-[4/5] sm:aspect-[5/6] lg:aspect-[4/5]" },
+  arka: {
+    wrapper: "lg:col-span-7",
+    frame: "aspect-[4/5] sm:aspect-[5/6] lg:aspect-[4/5]",
+  },
   bagh: { wrapper: "lg:col-span-5 lg:mt-36 xl:mt-44", frame: "aspect-[3/4]" },
   nun: { wrapper: "lg:col-span-5 lg:mt-4", frame: "aspect-[4/3]" },
   ava: { wrapper: "lg:col-span-7 lg:mt-28 xl:mt-36", frame: "aspect-[16/10]" },
@@ -33,10 +36,14 @@ export function Portfolio({ work }: PortfolioProps) {
     : String(work.projects.length);
 
   return (
-    <section id="work" aria-labelledby="work-title" className="relative overflow-hidden bg-beige py-24 sm:py-28 lg:py-36">
+    <section
+      id="work"
+      aria-labelledby="work-title"
+      className="relative overflow-hidden bg-beige py-24 sm:py-28 lg:py-36"
+    >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-forest/15 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-forest/15 to-transparent"
       />
       <div className="wrap">
         <Reveal>
@@ -58,7 +65,10 @@ export function Portfolio({ work }: PortfolioProps) {
         <Reveal delay={0.12}>
           <div className="mt-9 flex flex-col gap-3 rounded-2xl border border-forest/12 bg-ivory/70 p-4 sm:flex-row sm:items-center sm:gap-5 sm:p-5 lg:mt-12">
             <span className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-forest px-3.5 py-1.5 text-[0.72rem] font-semibold leading-none text-ivory">
-              <span aria-hidden="true" className="size-1.5 rounded-full bg-brass-light" />
+              <span
+                aria-hidden="true"
+                className="size-1.5 rounded-full bg-brass-light"
+              />
               {work.noticeLabel}
             </span>
             <p className="type-body text-forest/75">{work.notice}</p>
@@ -93,19 +103,25 @@ export function Portfolio({ work }: PortfolioProps) {
                     >
                       <Artwork
                         label={`${project.name} — ${project.category}`}
-                        className="transition-transform duration-[1500ms] ease-out-expo group-hover:scale-[1.045]"
+                        className="transition-transform duration-1500 ease-out-expo group-hover:scale-[1.045]"
                       />
                       <div
                         aria-hidden="true"
                         className="pointer-events-none absolute inset-0 rounded-t-[999px] rounded-b-[3px] ring-1 ring-inset ring-forest/10"
                       />
                     </div>
-                    <div aria-hidden="true" className="h-1.5 w-full bg-forest" />
+                    <div
+                      aria-hidden="true"
+                      className="h-1.5 w-full bg-forest"
+                    />
 
                     {/* Label bar — kept below the poster so it never covers the artwork */}
                     <div className="mt-4 flex items-center justify-between gap-4">
                       <span className="inline-flex items-center gap-2 rounded-full border border-forest/12 bg-ivory px-3.5 py-1.5 text-[0.72rem] font-semibold leading-none text-forest">
-                        <span aria-hidden="true" className="size-1.5 rounded-full bg-brass-ink" />
+                        <span
+                          aria-hidden="true"
+                          className="size-1.5 rounded-full bg-brass-ink"
+                        />
                         {work.conceptLabel}
                       </span>
                       <span
@@ -119,7 +135,9 @@ export function Portfolio({ work }: PortfolioProps) {
 
                   <div className="mt-4 flex flex-col gap-1.5">
                     <div className="flex items-center justify-between gap-4">
-                      <p className="type-eyebrow text-brass-ink">{project.category}</p>
+                      <p className="type-eyebrow text-brass-ink">
+                        {project.category}
+                      </p>
                       <p className="font-en text-[0.68rem] font-bold tabular-nums tracking-[0.2em] text-forest/70">
                         {project.index} / {total}
                       </p>
@@ -131,10 +149,17 @@ export function Portfolio({ work }: PortfolioProps) {
                           {project.latinName}
                         </span>
                       ) : null}
-                      <span aria-hidden="true" className="hidden h-px flex-1 bg-forest/15 sm:block" />
-                      <span className="text-sm text-stone">{project.sector}</span>
+                      <span
+                        aria-hidden="true"
+                        className="hidden h-px flex-1 bg-forest/15 sm:block"
+                      />
+                      <span className="text-sm text-stone">
+                        {project.sector}
+                      </span>
                     </div>
-                    <p className="type-body mt-1 max-w-xl text-forest/70">{project.summary}</p>
+                    <p className="type-body mt-1 max-w-xl text-forest/70">
+                      {project.summary}
+                    </p>
                     <span className="mt-2 inline-flex w-fit items-center gap-2 text-sm font-semibold text-forest">
                       <span className="link-line pb-0.5">{work.viewCta}</span>
                       <ArrowUpRight
